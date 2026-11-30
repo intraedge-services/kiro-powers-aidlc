@@ -265,7 +265,13 @@ Write-Success "Created folder structure"
 # ── Steering files ───────────────────────────────────────────────────────────
 if ($PowerDir -and (Test-Path "$PowerDir\steering")) {
     $IsUpgrade = -not $IsFreshInstall
-    Get-ChildItem "$PowerDir\steering\*.md" | ForEach-Object {
+    # git-signing.md lives in the power's own .kiro\steering\ but applies to every
+    # project using the power, so it is installed alongside steering\*.md
+    $steeringFiles = @(Get-ChildItem "$PowerDir\steering\*.md")
+    if (Test-Path "$PowerDir\.kiro\steering\git-signing.md") {
+        $steeringFiles += Get-Item -Force "$PowerDir\.kiro\steering\git-signing.md"
+    }
+    $steeringFiles | ForEach-Object {
         if ($_.Name -eq "project-config-template.md") { return }
         $target = ".kiro\steering\$($_.Name)"
 

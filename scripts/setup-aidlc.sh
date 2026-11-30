@@ -374,7 +374,9 @@ success "Created folder structure"
 # Windows (WSL): Same as Linux
 # Windows (native PowerShell): Copy-Item -Path "source" -Destination "dest" -Force
 if [ -n "$POWER_DIR" ] && [ -d "$POWER_DIR/steering" ]; then
-  for f in "$POWER_DIR/steering/"*.md; do
+  # git-signing.md lives in the power's own .kiro/steering/ but applies to every
+  # project using the power, so it is installed alongside steering/*.md
+  for f in "$POWER_DIR/steering/"*.md "$POWER_DIR/.kiro/steering/git-signing.md"; do
     [ -f "$f" ] || continue
     fname="$(basename "$f")"
     [ "$fname" = "project-config-template.md" ] && continue
